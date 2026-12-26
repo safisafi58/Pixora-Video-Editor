@@ -1,5 +1,5 @@
 name: pixora_video_editor
-description: A Flutter-only video editor app.
+description: Pixora - a Flutter video editor.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -12,6 +12,10 @@ dependencies:
   cupertino_icons: ^1.0.8
   image_picker: ^1.1.2
   video_player: ^2.9.2
+  file_picker: ^8.1.6
+  path_provider: ^2.1.5
+  share_plus: ^10.1.4
+  ffmpeg_kit_flutter_new: ^2.0.0
 
 dev_dependencies:
   flutter_test:
