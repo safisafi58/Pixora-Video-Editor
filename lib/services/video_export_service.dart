@@ -86,7 +86,7 @@ class VideoExportService {
     }
   }
 
-  String _quote(String value) => '"${value.replaceAll('"', r'\"')}"';
+  String _quote(String value) => '"' + value.replaceAll('"', r'\"') + '"';
 
   String _escapeDrawText(String value) => value
       .replaceAll(r'\', r'\\')
