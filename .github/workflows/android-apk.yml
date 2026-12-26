@@ -30,11 +30,17 @@ jobs:
       - name: Generate temporary Android host project
         run: flutter create --platforms=android --org com.pixora --project-name pixora_video_editor .
 
+      - name: Set app display name
+        run: sed -i 's/android:label="pixora_video_editor"/android:label="Pixora"/' android/app/src/main/AndroidManifest.xml
+
       - name: Resolve packages
         run: flutter pub get
 
       - name: Analyze Dart code
         run: flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
+
+      - name: Run widget tests
+        run: flutter test --no-pub
 
       - name: Build ARM64 release APK
         run: flutter build apk --release --target-platform android-arm64
