@@ -49,7 +49,7 @@ class _PixoraHomeState extends State<PixoraHome> {
   double _start = 0, _end = 1, _speed = 1, _musicVolume = .8;
   bool _busy = false;
 
-  double get duration => ((_video?.value.duration.inMilliseconds ?? 1000) / 1000).clamp(1, 86400);
+  double get duration => (((_video?.value.duration.inMilliseconds ?? 1000) / 1000).clamp(1, 86400)).toDouble();
 
   @override
   void dispose() {
@@ -193,7 +193,7 @@ class _PixoraHomeState extends State<PixoraHome> {
   );
 
   Widget _editor(VideoPlayerController v) {
-    final now = (v.value.position.inMilliseconds / 1000).clamp(0.0, duration);
+    final now = (v.value.position.inMilliseconds / 1000).clamp(0.0, duration).toDouble();
     return ListView(padding: const EdgeInsets.fromLTRB(14, 4, 14, 28), children: [
       Row(children: [
         IconButton(onPressed: () async {
@@ -221,7 +221,7 @@ class _PixoraHomeState extends State<PixoraHome> {
         Row(children: [Text('IN  ' + _clock(_start), style: const TextStyle(color: accent, fontWeight: FontWeight.bold)),
           const Spacer(), Text('OUT  ' + _clock(_end), style: const TextStyle(color: accent, fontWeight: FontWeight.bold))]),
         RangeSlider(min: 0, max: duration,
-          values: RangeValues(_start.clamp(0, duration), _end.clamp(0, duration)),
+          values: RangeValues(_start.clamp(0, duration).toDouble(), _end.clamp(0, duration).toDouble()),
           onChanged: (r) { if (r.end - r.start >= .4) setState(() { _start = r.start; _end = r.end; }); }),
         Row(children: [
           Expanded(child: OutlinedButton(onPressed: () => v.seekTo(Duration(milliseconds: (_start * 1000).round())), child: const Text('Go to IN'))),
