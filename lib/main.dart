@@ -1,3 +1,6 @@
+import 'dart:io' as io;
+import 'dart:ui' show FontFeature;
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_player/video_player.dart';
@@ -57,7 +60,7 @@ class _EditorHomePageState extends State<EditorHomePage> {
       );
       if (file == null) return;
 
-      final next = VideoPlayerController.networkUrl(Uri.file(file.path));
+      final next = VideoPlayerController.file(io.File(file.path));
       await next.initialize();
       await _controller?.dispose();
       if (!mounted) {
